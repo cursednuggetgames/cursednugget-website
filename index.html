@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>King Marko: Folk Hero, a mobile game by Cursed Nugget</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="King Marko: Folk Hero is a mobile game about a Balkan legend with a huge mace. You tap, he smashes monsters from old folk tales, and his village grows. No forced ads. Made by Cursed Nugget.">
+<meta name="theme-color" content="#1F1714">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://cursednugget.com/">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cursed Nugget">
+<meta property="og:url" content="https://cursednugget.com/">
+<meta property="og:title" content="King Marko: Folk Hero">
+<meta property="og:description" content="Huge dude, huge mustache, huge mace. A mobile game by Cursed Nugget, with no forced ads.">
+<meta property="og:image" content="https://cursednugget.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="King Marko with his mace, and the title King Marko: Folk Hero, stitched on red cloth">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/Jersey15-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://cursednugget.com/#studio","name":"Cursed Nugget","alternateName":"Cursed Nugget Games","url":"https://cursednugget.com/","logo":"https://cursednugget.com/icon.png","description":"A one-person indie game studio, making the mobile game King Marko: Folk Hero.","sameAs":["https://www.tiktok.com/@cursed.nugget.games","https://www.instagram.com/cursednuggetgames/","https://www.youtube.com/@cursednuggetgames"]},
+{"@type":"WebSite","@id":"https://cursednugget.com/#site","name":"Cursed Nugget","url":"https://cursednugget.com/","publisher":{"@id":"https://cursednugget.com/#studio"}},
+{"@type":"VideoGame","@id":"https://cursednugget.com/#king-marko","name":"King Marko: Folk Hero","alternateName":"King Marko","url":"https://cursednugget.com/","image":"https://cursednugget.com/share.png","description":"A mobile game in development about King Marko, a hero of Balkan folk tales. You tap, he smashes monsters, the people he frees move into his village, and the village grows. The art looks like embroidery. No forced ads.","genre":["Incremental game","Idle game"],"gamePlatform":"Android","creativeWorkStatus":"In development","inLanguage":"en","author":{"@id":"https://cursednugget.com/#studio"},"publisher":{"@id":"https://cursednugget.com/#studio"}}
+]}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="studio" href="#top"><img src="icon.png" alt="" width="36" height="36">Cursed Nugget</a>
+  <nav aria-label="Page"><a class="wide" href="#game">The game</a><a class="wide" href="#monsters">Monsters</a><a href="#follow">Follow</a></nav>
+</header>
+
+<main>
+<section class="hero sewn" id="top">
+  <div class="stage" id="stage">
+    <h1><span>King</span> <span>Marko<i>:</i></span> <small>Folk Hero</small></h1>
+    <noscript><img class="px still a" src="art/marko-ready.png" style="--w:95" alt="Marko with his mace raised"><img class="px still b" src="art/wolf-1.png" style="--w:121" alt="A wolf"></noscript>
+    <canvas id="fight" aria-hidden="true"></canvas>
+  </div>
+  <div class="band" id="band"></div>
+  <div class="deck">
+    <p class="lead">A mobile game I’m making. You tap, he smashes monsters from old folk tales, and his village grows.</p>
+    <button id="hit" type="button" aria-describedby="freed"><span>Hit</span></button>
+    <p class="freed" id="freed"><b id="count">0</b> <span id="freedlabel">people freed. Go on, hit something.</span></p>
+  </div>
+  <p class="sr" id="say" role="status"></p>
+  <div class="rug"></div>
+</section>
+
+<section class="game" id="game">
+  <div class="in">
+    <div class="intro">
+      <h2>Huge dude, huge mustache, huge mace. His best friend is a horse.</h2>
+      <p>Marko is a legend in the Balkans. The real one was a king in the 1300s. Then people sang about him for hundreds of years, and he got a lot bigger. In King Marko: Folk Hero you play as him.</p>
+    </div>
+    <ul class="shots">
+      <li><img src="art/game-fight.webp" width="540" height="1170" loading="lazy" alt="The game on a phone: Marko fights three wolves above, and his village of stone houses fills the lower half"><h3>Tap to smash</h3><p>Every monster you beat sets people free. They walk down into your village and move in.</p></li>
+      <li><img src="art/game-ride.webp" width="540" height="1170" loading="lazy" alt="Marko rides his spotted horse above a saved village, with villagers running along behind him"><h3>Save the village, ride to the next</h3><p>The people you freed build houses and earn coins, even while you rest. Then the next village needs you.</p></li>
+      <li><img src="art/game-boss.webp" width="540" height="1170" loading="lazy" alt="A boss fight at night: a gold ring closes on the Three-Headed Beast under the words Hit now"><h3>Bosses hit back</h3><p>You can’t just hold the button here. Wait for the right moment, or it’ll wreck you.</p></li>
+    </ul>
+  </div>
+</section>
+<div class="band"></div>
+
+<section class="monsters sewn" id="monsters">
+  <div class="in">
+    <h2>Who’s waiting on the road</h2>
+    <p>Most of them come from old Macedonian and Balkan tales. All of them look stitched, like embroidery.</p>
+    <ul id="cast">
+      <li><img class="px" src="art/talasam-1.png" style="--w:76" alt=""><h3>Talasam</h3><p>A ghost with horns and a big grin.</p></li>
+      <li><img class="px" src="art/vampir-1.png" style="--w:82" alt=""><h3>Vampir</h3><p>Yes, that’s where the word comes from.</p></li>
+      <li><img class="px" src="art/drowned-1.png" style="--w:66" alt=""><h3>Drowned one</h3><p>Came out of the lake. Gets up again.</p></li>
+      <li><img class="px" src="art/snake-ready.png" style="--w:119" alt=""><h3>The Snake</h3><p>Wears a crown. The first boss you meet.</p></li>
+      <li><img class="px" src="art/beast-1.png" style="--w:150" alt=""><h3>Three-Headed Beast</h3><p>Turned up at a wedding. Even the groom ran.</p></li>
+      <li><img class="px" src="art/lamja-1.png" style="--w:151" alt=""><h3>Lamja</h3><p>Drinks from the lake in Ohrid every night. The boats are on dry ground.</p></li>
+      <li><img class="px" src="art/samovila-ready.png" style="--w:88" alt=""><h3>Vida the Samovila</h3><p>A mountain fairy. Locked up twelve springs and wears the keys in her hair.</p></li>
+      <li><img class="px" src="art/musa-1.png" style="--w:94" alt=""><h3>Musa Kesedžija</h3><p>A bandit with three hearts. Has waited years for a good fight.</p></li>
+    </ul>
+  </div>
+</section>
+<div class="teeth"></div>
+
+<section class="ads sewn">
+  <div class="in">
+    <h2>No forced ads</h2>
+    <p>I play these games too, and I hate that. In this one, an ad only plays if you choose to watch it.</p>
+  </div>
+  <div class="rug"></div>
+</section>
+
+<section class="maker">
+  <div class="in">
+    <div>
+      <h2>Who’s making this</h2>
+      <p>Cursed Nugget is one person, and King Marko is the first game. I’m a designer and I’ve been gaming my whole life.</p>
+      <p>I can’t code, so I use AI to help me build it, and I decide how everything looks. If enough people like it, I’ll get a real developer on it.</p>
+      <p>It’s being made for Android phones first. It isn’t out yet. When it is, you’ll find it here.</p>
+    </div>
+    <img class="px" src="art/marko-ride.png" style="--w:162" alt="Marko riding Šarec, his spotted horse">
+  </div>
+</section>
+<div class="band"></div>
+
+<section class="follow sewn" id="follow">
+  <div class="in">
+    <h2>What should Marko fight next?</h2>
+    <p>Give me the weirdest monster you know. Leave it in a comment.</p>
+    <ul>
+      <li><a href="https://www.tiktok.com/@cursed.nugget.games" rel="me noopener noreferrer" target="_blank"><b>TikTok</b><span>@cursed.nugget.games</span></a></li>
+      <li><a href="https://www.instagram.com/cursednuggetgames/" rel="me noopener noreferrer" target="_blank"><b>Instagram</b><span>@cursednuggetgames</span></a></li>
+      <li><a href="https://www.youtube.com/@cursednuggetgames" rel="me noopener noreferrer" target="_blank"><b>YouTube</b><span>@cursednuggetgames</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>King Marko: Folk Hero is a game by Cursed Nugget. © 2026 Cursed Nugget</p>
+  <p>This page has no cookies, no trackers and no forms.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

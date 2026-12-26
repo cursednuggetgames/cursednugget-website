@@ -1,0 +1,119 @@
+/* One long woven cloth. --s is the size of one stitch; every drawing and pattern is counted in it. */
+@font-face{font-family:Jersey;src:url(fonts/Jersey15-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alegreya;src:url(fonts/AlegreyaSans-Medium.woff2) format("woff2");font-display:swap}
+:root{color-scheme:only light;--s:1.75px;--red:#A8232A;--deep:#6E1B1E;--black:#1F1714;--linen:#F7F1E3;--gold:#E9B949;--night:#20304F;--gap:max(20px,5vw);--side:max(var(--gap),calc((100% - 1240px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--black);color:var(--linen);font:500 19px/1.45 Alegreya,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3,b,.studio,nav,#hit,.freed{font-family:Jersey,"Arial Narrow",sans-serif;font-weight:400}
+h2{font-size:clamp(42px,6vw,76px);line-height:.92;text-wrap:balance}
+h3{font-size:30px;line-height:1}
+p{text-wrap:pretty}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--gold);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.in{max-width:calc(1240px + 2*var(--gap));margin:auto;padding:clamp(56px,8vw,112px) var(--gap)}
+.px,canvas,.band,.rug,.teeth,.stage,#hit{image-rendering:pixelated}
+.px{width:calc(var(--w)*var(--s)*var(--z,1));height:auto;max-width:none}
+
+/* woven strips; the thread texture always lies under the words */
+.deck,.ads .in,.follow .in{position:relative}
+.sewn{background-image:url(art/stitch.png);background-size:var(--s) var(--s)}
+
+.band{height:calc(13*var(--s));background:url(art/band.png) 50% 0/calc(14*var(--s)) 100%;position:relative}
+.rug{height:calc(43*var(--s));background:url(art/rug.png) 50% 0/calc(44*var(--s)) 100% repeat-x;position:relative}
+.band::after,.stage::after{content:"";position:absolute;inset:0;background:url(art/stitch.png) 0 0/var(--s) var(--s);pointer-events:none;image-rendering:auto}
+.teeth{height:calc(7*var(--s)*2);background:var(--night);-webkit-mask:url(art/teeth.png) 50% 0/calc(24*var(--s)) 100% repeat-x;mask:url(art/teeth.png) 50% 0/calc(24*var(--s)) 100% repeat-x;margin-bottom:calc(-14*var(--s));position:relative;z-index:1}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px var(--side);background:var(--black)}
+.studio{display:flex;align-items:center;gap:10px;font-size:26px;line-height:1;text-decoration:none;min-height:44px}
+nav{display:flex;gap:26px;font-size:24px}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:hover,.studio:hover{color:var(--gold)}
+@media(max-width:640px){nav .wide{display:none}}
+
+/* the fight */
+.hero{--cloth:var(--red);background-color:var(--cloth);transition:background-color .5s;overflow:clip}
+.hero.night{--cloth:var(--night)}
+.stage{background-color:var(--cloth);transition:background-color .5s;position:relative;height:calc(324*var(--s));padding-top:calc(9*var(--s));background-image:url(art/tone.png);background-position:50% 0;background-size:calc(44*var(--s)) calc(44*var(--s));cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+h1{position:relative;text-align:center;font-size:calc(81*var(--s));line-height:.66;text-transform:uppercase;color:var(--linen);--o:calc(3*var(--s));filter:drop-shadow(var(--o) 0 0 var(--black)) drop-shadow(calc(-1*var(--o)) 0 0 var(--black)) drop-shadow(0 var(--o) 0 var(--black)) drop-shadow(0 calc(-1*var(--o)) 0 var(--black))}
+h1 span{display:block}
+h1 i{position:absolute;opacity:0}
+h1 small{display:block;font-size:calc(27*var(--s));line-height:1;margin-top:calc(3*var(--s));color:var(--gold)}
+canvas{position:absolute;left:0;top:0;pointer-events:none}
+.still{position:absolute;bottom:0;left:var(--gap)}.still.b{left:auto;right:var(--gap)}
+.stage::after{z-index:2}
+.deck{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 clamp(16px,4vw,56px);max-width:calc(1240px + 2*var(--gap));margin:auto;padding:0 var(--gap) 28px}
+#hit{grid-area:1/2;position:relative;z-index:3;width:clamp(124px,calc(68*var(--s)),190px);aspect-ratio:1;margin-top:calc(-7*var(--s));border:0;padding:0;background:url(art/hit.png) 0 0/100% 100%;color:var(--linen);font-size:clamp(50px,calc(27*var(--s)),76px);line-height:1;text-shadow:0 .07em var(--deep);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#hit span{display:block;transform:translateY(-4%)}
+#hit:active,#hit.on{transform:scale(.94);filter:brightness(1.12)}
+#hit:focus-visible{border-radius:50%}
+.lead{font-size:clamp(20px,1.8vw,24px);line-height:1.3;max-width:24em;grid-area:1/1}
+.freed{grid-area:1/3;font-size:clamp(23px,2vw,28px);line-height:1;display:flex;align-items:center;gap:14px}
+.freed b{font-size:2.6em;line-height:.8;color:var(--gold);font-variant-numeric:tabular-nums}
+@media(max-width:820px){
+  .deck{grid-template-columns:auto 1fr;gap:14px 18px;padding-bottom:26px}
+  #hit{grid-area:1/1}.freed{grid-area:1/2;flex-direction:column;align-items:flex-start;gap:8px;padding-top:12px}
+  .lead{grid-area:2/1/3/3}
+}
+
+/* gold cloth */
+.game{background:var(--gold);color:var(--black)}
+.intro{display:grid;grid-template-columns:3fr 2fr;gap:24px 64px;align-items:end}
+.game p,.maker p{font-size:20px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(36px,5vw,64px)}
+.shots img{width:100%;height:auto;border:6px solid var(--black);box-shadow:0 0 0 3px var(--gold),0 0 0 6px var(--black);background:var(--black)}
+.shots h3{margin:26px 0 8px;font-size:34px}
+@media(max-width:820px){
+  .intro{grid-template-columns:1fr}
+  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;margin-inline:calc(-1*var(--gap));padding:8px var(--gap) 18px;scroll-padding-inline:var(--gap);scrollbar-color:var(--black) transparent}
+  .shots li{flex:0 0 min(72vw,330px);scroll-snap-align:start}
+}
+
+/* night cloth */
+.monsters{background-color:var(--night)}
+.monsters h2+p{max-width:34em;margin-top:18px;font-size:20px}
+#cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:56px}
+#cast li{display:grid;grid-template-rows:subgrid;grid-row:span 3;justify-items:start}
+#cast img{align-self:end;width:calc(var(--w)/151*100%)}
+#cast h3{color:var(--gold);margin:20px 0 6px}
+#cast p{padding-bottom:52px}
+@media(max-width:1000px){#cast{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin-top:32px}}
+@media(max-width:640px){#cast h3{font-size:28px}#cast p{font-size:18px;line-height:1.3}}
+
+/* red cloth */
+.ads{background-color:var(--red);text-align:center}
+.ads .in{padding-top:clamp(90px,12vw,170px);padding-bottom:clamp(48px,6vw,80px)}
+.ads h2{font-size:clamp(76px,17vw,228px);line-height:.72}
+.ads p{font-size:clamp(21px,2vw,26px);max-width:27em;margin:clamp(28px,4vw,52px) auto 0}
+.ads{padding-bottom:28px}
+
+/* linen */
+.maker{background:var(--linen);color:var(--black)}
+.maker .in{display:grid;grid-template-columns:1fr auto;gap:40px 64px;align-items:end;padding-bottom:0}
+.maker p{max-width:34em;margin-top:18px}
+.maker img{width:calc(var(--w)*min(var(--s),3px))}
+.maker .in>div{padding-bottom:clamp(40px,7vw,96px)}
+@media(max-width:1000px){.maker .in{grid-template-columns:1fr}.maker img{width:calc(var(--w)*min(var(--s),3px))}
+.maker .in>div{padding-bottom:0}.maker img{justify-self:center}}
+
+/* the end of the cloth */
+.follow{background-color:var(--red)}
+.follow .in{padding-bottom:clamp(48px,6vw,80px)}
+.follow p{font-size:22px;margin-top:16px}
+.follow ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.follow a{display:block;padding:20px 22px 18px;background:var(--linen);color:var(--black);text-decoration:none;border:4px solid var(--black)}
+.follow a:hover{background:var(--gold)}
+.follow b{display:block;font-size:40px;line-height:.9}
+.follow span{display:block;margin-top:8px;overflow-wrap:anywhere}
+@media(max-width:820px){.follow ul{grid-template-columns:1fr;gap:14px}}
+footer{padding:28px var(--side) 40px;display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between;font-size:17px}
+
+/* wide screens: Marko on the left, the monster on the right, the name between them */
+@media(min-width:1000px){
+  .stage{height:calc(196*var(--s));padding-top:calc(30*var(--s))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero,.stage{transition:none}#hit:active,#hit.on{transform:none}}
